@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
 
-export type SectionType = 'About' | 'Projects' | 'Skills' | 'Articles' | 'Experience' | 'Contact';
+export type SectionType = 'About' | 'Projects' | 'Skills' | 'Articles' | 'Contact';
 
 export interface NavLink {
   name: SectionType;
@@ -9,10 +9,9 @@ export interface NavLink {
 
 export interface SocialLink {
   name: string;
-  icon: ReactElement;
+  icon: ReactElement<{ className?: string }>;
   url: string;
   handle?: string;
-  color?: string;
 }
 
 export interface Article {
@@ -25,58 +24,40 @@ export interface Article {
   readTime: string;
 }
 
-export interface ArticleListItem {
-  date: string;
-  title: string;
-  description: string;
-  url: string;
-  tags?: string[];
-  readTime?: string;
-}
-
-export interface ProjectArchitecture {
-  problem: string;
-  solution: string;
-  devopsHighlights: string[];
-}
-
 export interface DetailedProject {
   id: string;
   image: string;
+  imageFit?: 'cover' | 'contain';
   title: string;
-  category: 'DevOps & Cloud' | 'Full-Stack' | 'Automation';
+  category: string;
   description: string;
-  detailedDescription?: string;
+  highlights: string[];
   tags: string[];
   githubUrl: string;
   liveUrl?: string;
-  featured?: boolean;
-  architecture?: ProjectArchitecture;
 }
 
 export interface SkillItem {
   name: string;
-  level: string; // e.g. "Advanced", "Proficient", "Familiar"
-  iconName?: string;
   description: string;
-  highlight?: boolean;
 }
 
 export interface SkillCategory {
   title: string;
+  summary: string;
   icon: string;
   skills: SkillItem[];
 }
 
 export interface ContactInfo {
-  icon: ReactElement;
+  icon: ReactElement<{ className?: string }>;
   label: string;
   value: string;
   href: string;
 }
 
 export interface Education {
-  icon: ReactElement;
+  icon: ReactElement<{ className?: string }>;
   institution: string;
   degree: string;
   period: string;
@@ -84,10 +65,8 @@ export interface Education {
 }
 
 export interface ExperienceItem {
-  icon: ReactElement;
   role: string;
   organization: string;
   period: string;
   description: string;
-  skills: string[];
 }
