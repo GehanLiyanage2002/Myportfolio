@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { NAV_LINKS, MoonIcon, SunIcon } from '../constants';
+import { usePortfolio } from '../context/PortfolioContext';
 import type { NavLink, SectionType } from '../types';
-import mainImage from '../images/main.png';
 import { Menu, X } from 'lucide-react';
 
 interface HeaderProps {
@@ -18,6 +18,7 @@ const Header: React.FC<HeaderProps> = ({
   toggleTheme,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { data } = usePortfolio();
 
   const handleNavClick = (sectionName: SectionType) => {
     setActiveSection(sectionName);
@@ -34,16 +35,16 @@ const Header: React.FC<HeaderProps> = ({
           className="flex items-center gap-3 text-left group focus:outline-none"
         >
           <img
-            src={mainImage}
-            alt="Gehan Liyanage"
+            src={data.profile.avatar}
+            alt={data.profile.name}
             className="rounded-full w-9 h-9 object-cover border border-slate-300 dark:border-slate-700"
           />
           <div>
             <span className="font-semibold text-sm sm:text-base text-slate-900 dark:text-slate-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors block leading-tight">
-              Gehan Liyanage
+              {data.profile.name}
             </span>
             <span className="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
-              DevOps &amp; Cloud
+              {data.profile.headerSubtitle}
             </span>
           </div>
         </button>

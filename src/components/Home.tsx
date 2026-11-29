@@ -1,36 +1,13 @@
 import React, { useState } from 'react';
-import {
-  SOCIAL_LINKS,
-  GALLERY_IMAGES,
-  ARTICLES_DATA,
-  EDUCATION_DATA,
-  EXPERIENCE_DATA,
-  DownloadIcon,
-} from '../constants';
-import type { SocialLink, Article, Education, ExperienceItem, SectionType } from '../types';
-import mainImage from '../images/main.png';
-import cv from '../images/Cv.pdf';
-import { ArrowUpRight, Copy, Check, ArrowRight } from 'lucide-react';
+import { DownloadIcon, getSocialIcon } from '../constants';
+import { usePortfolio } from '../context/PortfolioContext';
+import type { Article, Education, ExperienceItem, SectionType } from '../types';
+import { ArrowUpRight, Copy, Check, ArrowRight, GraduationCap } from 'lucide-react';
 
 interface HomeProps {
   onNavigate?: (section: SectionType) => void;
   onShowToast?: (message: string) => void;
 }
-
-const CORE_STACK = [
-  'Docker',
-  'Kubernetes (AKS)',
-  'Microsoft Azure',
-  'GitHub Actions',
-  'Jenkins',
-  'Ubuntu Linux',
-  'Nginx',
-  'Bash',
-  'Python (Flask)',
-  'React & TypeScript',
-  'MySQL',
-  'Git',
-];
 
 const ArticlePreviewItem: React.FC<{ item: Article }> = ({ item }) => (
   <article className="py-5 first:pt-0 last:pb-0 group">
@@ -59,7 +36,17 @@ const ArticlePreviewItem: React.FC<{ item: Article }> = ({ item }) => (
 const EducationRow: React.FC<{ item: Education }> = ({ item }) => (
   <div className="flex items-start gap-3.5 py-4 first:pt-0 last:pb-0">
     <div className="w-10 h-10 bg-slate-50 dark:bg-slate-800/80 rounded-lg flex items-center justify-center p-1.5 border border-slate-200/80 dark:border-slate-700/80 flex-shrink-0">
-      {item.icon}
+      {item.logoUrl ? (
+        <img
+          src={item.logoUrl}
+          alt={`${item.institution} logo`}
+          className="h-8 w-8 object-contain rounded"
+        />
+      ) : item.icon ? (
+        item.icon
+      ) : (
+        <GraduationCap className="w-5 h-5 text-slate-500" />
+      )}
     </div>
     <div className="flex-1 min-w-0">
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
@@ -98,12 +85,13 @@ const ExperienceRow: React.FC<{ item: ExperienceItem }> = ({ item }) => (
 
 export const Home: React.FC<HomeProps> = ({ onNavigate, onShowToast }) => {
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const { data } = usePortfolio();
+  const { profile, socials, gallery, education, experience, articles } = data;
 
   const copyEmail = () => {
-    const email = 'gahenliyanage@gmail.com';
-    navigator.clipboard.writeText(email);
+    navigator.clipboard.writeText(profile.email);
     setCopiedEmail(true);
-    onShowToast?.(`Copied ${email} to clipboard`);
+    onShowToast?.(`Copied ${profile.email} to clipboard`);
     setTimeout(() => setCopiedEmail(false), 2500);
   };
 
@@ -115,8 +103,8 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onShowToast }) => {
           {/* Portrait */}
           <div className="flex-shrink-0">
             <img
-              src={mainImage}
-              alt="Gehan Chamikara Liyanage"
+              src={profile.avatar}
+              alt={profile.fullName || profile.name}
               className="w-32 h-32 sm:w-40 sm:h-40 object-cover rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm bg-white dark:bg-slate-900"
               loading="eager"
             />
@@ -126,22 +114,15 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onShowToast }) => {
           <div className="text-center md:text-left flex-1 space-y-4">
             <div>
               <p className="text-xs font-mono uppercase tracking-wider text-sky-700 dark:text-sky-400 font-medium">
-                DevOps &amp; Cloud Enthusiast · CS Undergraduate
+                {profile.heroSubtitle}
               </p>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 dark:text-slate-50 mt-1">
-                Gehan Liyanage
+                {profile.name}
               </h1>
             </div>
 
             <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-              I’m Gehan Chamikara Liyanage, a Computer Science undergraduate at{' '}
-              <span className="font-medium text-slate-900 dark:text-slate-100">
-                Uva Wellassa University of Sri Lanka
-              </span>{' '}
-              pursuing a B.Sc. (Hons) in Industrial Information Technology. I focus on DevOps practices,
-              Kubernetes container orchestration, Linux administration, and cloud automation on Microsoft Azure.
-              Alongside my studies, I serve as Webmaster of the Microsoft Student Club, participate in the
-              Microsoft Learn Student Ambassador program, and write technical guides on Medium.
+              {profile.bio}
             </p>
 
             {/* Primary Actions */}
@@ -155,14 +136,16 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onShowToast }) => {
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              <a
-                href={cv}
-                download="Gehan_Liyanage_CV.pdf"
-                className="px-4 py-2.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium text-xs sm:text-sm border border-slate-200 dark:border-slate-800 transition-colors inline-flex items-center gap-2"
-              >
-                <span>Download CV</span>
-                <DownloadIcon className="h-4 w-4" />
-              </a>
+              {profile.cvUrl && (
+                <a
+                  href={profile.cvUrl}
+                  download="Gehan_Liyanage_CV.pdf"
+                  className="px-4 py-2.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium text-xs sm:text-sm border border-slate-200 dark:border-slate-800 transition-colors inline-flex items-center gap-2"
+                >
+                  <span>Download CV</span>
+                  <DownloadIcon className="h-4 w-4" />
+                </a>
+              )}
 
               <button
                 type="button"
@@ -181,9 +164,9 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onShowToast }) => {
 
             {/* Social Links */}
             <div className="flex items-center justify-center md:justify-start gap-2 pt-2">
-              {SOCIAL_LINKS.map((link: SocialLink) => (
+              {socials.map((link) => (
                 <a
-                  key={link.name}
+                  key={link.id || link.name}
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -191,13 +174,51 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onShowToast }) => {
                   title={link.name}
                   className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors"
                 >
-                  {link.icon}
+                  {getSocialIcon(link.platform)}
                 </a>
               ))}
             </div>
           </div>
         </div>
       </section>
+
+      {/* Community Moments Gallery */}
+      {gallery.length > 0 && (
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                Community &amp; Campus Moments
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Events, workshops, and university developer activities
+              </p>
+            </div>
+          </div>
+
+          <div
+            className="group w-full overflow-hidden rounded-2xl py-1"
+            style={{
+              maskImage:
+                'linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)',
+            }}
+          >
+            <div className="flex w-max animate-infinite-scroll group-hover:[animation-play-state:paused] infinite-scroll-track">
+              {[...gallery, ...gallery].map((src, index) => (
+                <div key={index} className="flex-shrink-0 px-2">
+                  <img
+                    src={src}
+                    alt={`Community activity ${(index % gallery.length) + 1}`}
+                    className="rounded-xl w-44 sm:w-52 h-56 sm:h-64 object-cover border border-slate-200/80 dark:border-slate-800/80"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Core Tech Stack Snapshot */}
       <section className="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80">
@@ -221,7 +242,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onShowToast }) => {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {CORE_STACK.map((tech) => (
+          {profile.coreStack.map((tech) => (
             <span
               key={tech}
               className="px-3 py-1 rounded-md text-xs font-medium bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60"
@@ -240,8 +261,8 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onShowToast }) => {
             Education
           </h2>
           <div className="bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 divide-y divide-slate-100 dark:divide-slate-800">
-            {EDUCATION_DATA.map((edu, index) => (
-              <EducationRow key={index} item={edu} />
+            {education.map((edu, index) => (
+              <EducationRow key={edu.id || index} item={edu} />
             ))}
           </div>
         </div>
@@ -252,8 +273,8 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onShowToast }) => {
             Leadership &amp; Community
           </h2>
           <div className="bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 divide-y divide-slate-100 dark:divide-slate-800">
-            {EXPERIENCE_DATA.map((exp, index) => (
-              <ExperienceRow key={index} item={exp} />
+            {experience.map((exp, index) => (
+              <ExperienceRow key={exp.id || index} item={exp} />
             ))}
           </div>
         </div>
@@ -281,44 +302,9 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onShowToast }) => {
         </div>
 
         <div className="bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 divide-y divide-slate-100 dark:divide-slate-800">
-          {ARTICLES_DATA.map((article, index) => (
-            <ArticlePreviewItem key={index} item={article} />
+          {articles.map((article, index) => (
+            <ArticlePreviewItem key={article.id || index} item={article} />
           ))}
-        </div>
-      </section>
-
-      {/* Community Moments Gallery */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-              Community &amp; Campus Moments
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Events, workshops, and university developer activities
-            </p>
-          </div>
-        </div>
-
-        <div
-          className="group w-full overflow-hidden rounded-2xl py-1"
-          style={{
-            maskImage: 'linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)',
-          }}
-        >
-          <div className="flex w-max animate-infinite-scroll group-hover:[animation-play-state:paused] infinite-scroll-track">
-            {[...GALLERY_IMAGES, ...GALLERY_IMAGES].map((src, index) => (
-              <div key={index} className="flex-shrink-0 px-2">
-                <img
-                  src={src}
-                  alt={`Community activity ${(index % GALLERY_IMAGES.length) + 1}`}
-                  className="rounded-xl w-44 sm:w-52 h-56 sm:h-64 object-cover border border-slate-200/80 dark:border-slate-800/80"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            ))}
-          </div>
         </div>
       </section>
     </div>

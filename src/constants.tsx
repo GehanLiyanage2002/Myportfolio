@@ -2,14 +2,20 @@ import React from 'react';
 import type {
   NavLink,
   SocialLink,
+  SocialLinkItem,
+  SocialPlatform,
   Article,
   Education,
   ExperienceItem,
   DetailedProject,
   ContactInfo,
   SkillCategory,
+  ProfileData,
+  PortfolioData,
 } from './types';
 
+import mainImage from './images/main.png';
+import cvFile from './images/Cv.pdf';
 import aquinasLogo from './images/aquinas.png';
 import sclLogo from './images/scl.png';
 import uwuLogo from './images/uwu.jpg';
@@ -101,7 +107,28 @@ export const SunIcon: React.FC<IconProps> = ({ className = 'h-5 w-5' }) => (
   </svg>
 );
 
-// Navigation Links — simple and easy to navigate
+export const getSocialIcon = (platform: SocialPlatform | string, className = 'h-5 w-5') => {
+  switch (platform) {
+    case 'LinkedIn':
+      return <LinkedinIcon className={className} />;
+    case 'GitHub':
+      return <GithubIcon className={className} />;
+    case 'Medium':
+      return <MediumIcon className={className} />;
+    case 'YouTube':
+      return <YoutubeIcon className={className} />;
+    case 'Facebook':
+      return <FacebookIcon className={className} />;
+    case 'Instagram':
+      return <InstagramIcon className={className} />;
+    case 'Email':
+      return <MailIcon className={className} />;
+    default:
+      return <ExternalLinkIcon className={className} />;
+  }
+};
+
+// Navigation Links
 export const NAV_LINKS: NavLink[] = [
   { name: 'About', label: 'About' },
   { name: 'Projects', label: 'Projects' },
@@ -110,23 +137,52 @@ export const NAV_LINKS: NavLink[] = [
   { name: 'Contact', label: 'Contact' },
 ];
 
-// Social Links
-export const SOCIAL_LINKS: SocialLink[] = [
-  { name: 'LinkedIn', icon: <LinkedinIcon />, url: 'https://www.linkedin.com/in/gehan-liyanage', handle: 'in/gehan-liyanage' },
-  { name: 'GitHub', icon: <GithubIcon />, url: 'https://github.com/GehanLiyanage2002', handle: 'GehanLiyanage2002' },
-  { name: 'Medium', icon: <MediumIcon />, url: 'https://medium.com/@gehanliyanage', handle: '@gehanliyanage' },
-  { name: 'YouTube', icon: <YoutubeIcon />, url: 'https://www.youtube.com/@CloudGen0815', handle: '@CloudGen0815' },
-  { name: 'Facebook', icon: <FacebookIcon />, url: 'https://www.facebook.com/luwisnickman', handle: 'luwisnickman' },
-  { name: 'Instagram', icon: <InstagramIcon />, url: 'https://www.instagram.com/gehan_liyanage', handle: '@gehan_liyanage' },
+export const DEFAULT_PROFILE: ProfileData = {
+  name: 'Gehan Liyanage',
+  fullName: 'Gehan Chamikara Liyanage',
+  headerSubtitle: 'DevOps & Cloud',
+  heroSubtitle: 'DevOps & Cloud Enthusiast · CS Undergraduate',
+  bio: 'I’m Gehan Chamikara Liyanage, a Computer Science undergraduate at Uva Wellassa University of Sri Lanka pursuing a B.Sc. (Hons) in Industrial Information Technology. I focus on DevOps practices, Kubernetes container orchestration, Linux administration, and cloud automation on Microsoft Azure. Alongside my studies, I serve as Webmaster of the Microsoft Student Club, participate in the Microsoft Learn Student Ambassador program, and write technical guides on Medium.',
+  avatar: mainImage,
+  cvUrl: cvFile,
+  email: 'gahenliyanage@gmail.com',
+  location: 'Sri Lanka (GMT+5:30)',
+  coreStack: [
+    'Docker',
+    'Kubernetes (AKS)',
+    'Microsoft Azure',
+    'GitHub Actions',
+    'Jenkins',
+    'Ubuntu Linux',
+    'Nginx',
+    'Bash',
+    'Python (Flask)',
+    'React & TypeScript',
+    'MySQL',
+    'Git',
+  ],
+};
+
+export const DEFAULT_SOCIAL_ITEMS: SocialLinkItem[] = [
+  { id: 'linkedin', name: 'LinkedIn', platform: 'LinkedIn', url: 'https://www.linkedin.com/in/gehan-liyanage', handle: 'in/gehan-liyanage' },
+  { id: 'github', name: 'GitHub', platform: 'GitHub', url: 'https://github.com/GehanLiyanage2002', handle: 'GehanLiyanage2002' },
+  { id: 'medium', name: 'Medium', platform: 'Medium', url: 'https://medium.com/@gehanliyanage', handle: '@gehanliyanage' },
+  { id: 'youtube', name: 'YouTube', platform: 'YouTube', url: 'https://www.youtube.com/@CloudGen0815', handle: '@CloudGen0815' },
+  { id: 'facebook', name: 'Facebook', platform: 'Facebook', url: 'https://www.facebook.com/luwisnickman', handle: 'luwisnickman' },
+  { id: 'instagram', name: 'Instagram', platform: 'Instagram', url: 'https://www.instagram.com/gehan_liyanage', handle: '@gehan_liyanage' },
 ];
+
+// Social Links (legacy export compatibility)
+export const SOCIAL_LINKS: SocialLink[] = DEFAULT_SOCIAL_ITEMS.map((item) => ({
+  name: item.name,
+  icon: getSocialIcon(item.platform),
+  url: item.url,
+  handle: item.handle,
+}));
 
 export const CONTACT_PAGE_LINKS: SocialLink[] = [
   { name: 'Email', icon: <MailIcon />, url: 'mailto:gahenliyanage@gmail.com', handle: 'gahenliyanage@gmail.com' },
-  { name: 'LinkedIn', icon: <LinkedinIcon />, url: 'https://www.linkedin.com/in/gehan-liyanage', handle: 'in/gehan-liyanage' },
-  { name: 'GitHub', icon: <GithubIcon />, url: 'https://github.com/GehanLiyanage2002', handle: 'GehanLiyanage2002' },
-  { name: 'Medium', icon: <MediumIcon />, url: 'https://medium.com/@gehanliyanage', handle: '@gehanliyanage' },
-  { name: 'YouTube', icon: <YoutubeIcon />, url: 'https://www.youtube.com/@CloudGen0815', handle: '@CloudGen0815' },
-  { name: 'Facebook', icon: <FacebookIcon />, url: 'https://www.facebook.com/luwisnickman', handle: 'luwisnickman' },
+  ...SOCIAL_LINKS.slice(0, 5),
 ];
 
 // Gallery Images
@@ -139,9 +195,10 @@ export const GALLERY_IMAGES: string[] = [
   img6,
 ];
 
-// Published Articles Data (single source of truth)
+// Published Articles Data
 export const ARTICLES_DATA: Article[] = [
   {
+    id: 'k8s-control-plane',
     image: at1,
     title: 'Understanding Kubernetes Control Plane: A Clear Guide for Beginners',
     description:
@@ -152,6 +209,7 @@ export const ARTICLES_DATA: Article[] = [
     readTime: '5 min read',
   },
   {
+    id: 'exploring-microsoft',
     image: at2,
     title: 'Exploring Microsoft: Empowering People and Organizations with Technology',
     description:
@@ -162,6 +220,7 @@ export const ARTICLES_DATA: Article[] = [
     readTime: '4 min read',
   },
   {
+    id: 'sql-backup-ubuntu',
     image: at3,
     title: 'Backup and Restore the SQL Database (Using Ubuntu)',
     description:
@@ -176,6 +235,8 @@ export const ARTICLES_DATA: Article[] = [
 // Education Data
 export const EDUCATION_DATA: Education[] = [
   {
+    id: 'edu-uwu',
+    logoUrl: uwuLogo,
     icon: <img src={uwuLogo} alt="Uva Wellassa University logo" className="h-8 w-8 object-contain rounded" />,
     institution: 'Uva Wellassa University of Sri Lanka',
     degree: 'B.Sc. (Hons) in Industrial Information Technology',
@@ -185,6 +246,8 @@ export const EDUCATION_DATA: Education[] = [
     ],
   },
   {
+    id: 'edu-aquinas',
+    logoUrl: aquinasLogo,
     icon: <img src={aquinasLogo} alt="Aquinas College logo" className="h-8 w-8 object-contain rounded" />,
     institution: 'Aquinas College of Higher Education',
     degree: 'Diploma in English Language & Literature',
@@ -194,6 +257,8 @@ export const EDUCATION_DATA: Education[] = [
     ],
   },
   {
+    id: 'edu-nalanda',
+    logoUrl: sclLogo,
     icon: <img src={sclLogo} alt="Nalanda College logo" className="h-8 w-8 object-contain rounded" />,
     institution: 'Nalanda College, Colombo',
     degree: 'G.C.E. Advanced Level — Technology Stream',
@@ -207,6 +272,7 @@ export const EDUCATION_DATA: Education[] = [
 // Leadership & Community Experience
 export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
+    id: 'exp-msc',
     role: 'Webmaster',
     organization: 'Microsoft Student Club — Uva Wellassa University',
     period: '2024 – Present',
@@ -214,6 +280,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
       'Managing web initiatives, supporting cloud and Azure workshops, and collaborating on technical events for the university developer community.',
   },
   {
+    id: 'exp-msa',
     role: 'Student Ambassador',
     organization: 'Microsoft Learn Student Ambassador (MSA)',
     period: '2024 – Present',
@@ -221,6 +288,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
       'Sharing cloud computing knowledge with peers, facilitating hands-on technical sessions, and participating in student developer programs.',
   },
   {
+    id: 'exp-writer',
     role: 'Technical Writer',
     organization: 'Medium (@gehanliyanage)',
     period: '2024 – Present',
@@ -284,6 +352,7 @@ export const DETAILED_PROJECTS_DATA: DetailedProject[] = [
 // Categorized Skills Data
 export const SKILLS_CATEGORIES: SkillCategory[] = [
   {
+    id: 'cat-cloud',
     title: 'Cloud & Infrastructure',
     summary: 'Deploying and managing cloud resources and Linux server environments.',
     icon: 'Cloud',
@@ -295,6 +364,7 @@ export const SKILLS_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
+    id: 'cat-devops',
     title: 'DevOps & Containers',
     summary: 'Containerizing applications and automating build, test, and deployment pipelines.',
     icon: 'Terminal',
@@ -306,6 +376,7 @@ export const SKILLS_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
+    id: 'cat-dev',
     title: 'Software & Web Development',
     summary: 'Building clean web interfaces and lightweight backend services.',
     icon: 'Code',
@@ -317,6 +388,7 @@ export const SKILLS_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
+    id: 'cat-db',
     title: 'Databases & Developer Tooling',
     summary: 'Managing relational data, version control, and daily engineering workflows.',
     icon: 'Database',
@@ -328,6 +400,18 @@ export const SKILLS_CATEGORIES: SkillCategory[] = [
     ],
   },
 ];
+
+// Default complete portfolio data bundle (serializable to localStorage)
+export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
+  profile: DEFAULT_PROFILE,
+  socials: DEFAULT_SOCIAL_ITEMS,
+  gallery: GALLERY_IMAGES,
+  education: EDUCATION_DATA.map(({ icon: _icon, ...rest }) => rest),
+  experience: EXPERIENCE_DATA,
+  projects: DETAILED_PROJECTS_DATA,
+  skills: SKILLS_CATEGORIES,
+  articles: ARTICLES_DATA,
+};
 
 // Contact Info
 export const CONTACT_INFO: ContactInfo[] = [
