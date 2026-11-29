@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { CONTACT_PAGE_LINKS } from '../constants';
+import { getSocialIcon } from '../constants';
+import { usePortfolio } from '../context/PortfolioContext';
 import { Send, Copy, Check, MapPin, ArrowUpRight } from 'lucide-react';
 
 interface ContactProps {
@@ -7,6 +8,7 @@ interface ContactProps {
 }
 
 export const Contact: React.FC<ContactProps> = ({ onShowToast }) => {
+  const { data } = usePortfolio();
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -15,7 +17,7 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast }) => {
     message: '',
   });
 
-  const emailAddress = 'gahenliyanage@gmail.com';
+  const emailAddress = data.profile.email;
 
   const copyEmail = () => {
     navigator.clipboard.writeText(emailAddress);
@@ -34,7 +36,7 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast }) => {
     const subjectLine = formData.subject.trim() || `Message from ${formData.name.trim()}`;
     const mailtoSubject = encodeURIComponent(subjectLine);
     const mailtoBody = encodeURIComponent(
-      `Hi Gehan,\n\n${formData.message.trim()}\n\n---\nFrom: ${formData.name.trim()} (${formData.email.trim()})`
+      `Hi ${data.profile.name},\n\n${formData.message.trim()}\n\n---\nFrom: ${formData.name.trim()} (${formData.email.trim()})`
     );
 
     window.location.href = `mailto:${emailAddress}?subject=${mailtoSubject}&body=${mailtoBody}`;
@@ -68,10 +70,12 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast }) => {
               <p className="text-base sm:text-lg font-semibold text-slate-900 dark:text-slate-100 font-mono break-all mt-1">
                 {emailAddress}
               </p>
-              <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mt-2">
-                <MapPin className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-                <span>Sri Lanka (GMT+5:30)</span>
-              </div>
+              {data.profile.location && (
+                <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mt-2">
+                  <MapPin className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                  <span>{data.profile.location}</span>
+                </div>
+              )}
             </div>
 
             <div className="flex items-center gap-2.5 pt-1">
@@ -104,32 +108,34 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast }) => {
               Online Profiles
             </h2>
             <div className="bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl divide-y divide-slate-100 dark:divide-slate-800/80">
-              {CONTACT_PAGE_LINKS.filter((l) => l.name !== 'Email').map((link) => (
-                <a
-                  key={link.name}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-3.5 flex items-center justify-between group hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors first:rounded-t-2xl last:rounded-b-2xl"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="text-slate-500 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-100 transition-colors">
-                      {React.cloneElement(link.icon, { className: 'h-4 w-4' })}
-                    </div>
-                    <div>
-                      <span className="text-sm font-medium text-slate-900 dark:text-slate-100 block leading-none">
-                        {link.name}
-                      </span>
-                      {link.handle && (
-                        <span className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-1 block">
-                          {link.handle}
+              {data.socials
+                .filter((l) => l.platform !== 'Email')
+                .map((link, idx) => (
+                  <a
+                    key={link.id || idx}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-3.5 flex items-center justify-between group hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors first:rounded-t-2xl last:rounded-b-2xl"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="text-slate-500 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-100 transition-colors">
+                        {getSocialIcon(link.platform, 'h-4 w-4')}
+                      </div>
+                      <div>
+                        <span className="text-sm font-medium text-slate-900 dark:text-slate-100 block leading-none">
+                          {link.name}
                         </span>
-                      )}
+                        {link.handle && (
+                          <span className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-1 block">
+                            {link.handle}
+                          </span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 transition-colors" />
-                </a>
-              ))}
+                    <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 transition-colors" />
+                  </a>
+                ))}
             </div>
           </div>
         </div>

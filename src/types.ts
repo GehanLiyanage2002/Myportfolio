@@ -1,10 +1,20 @@
 import type { ReactElement } from 'react';
 
-export type SectionType = 'About' | 'Projects' | 'Skills' | 'Articles' | 'Contact';
+export type SectionType = 'About' | 'Projects' | 'Skills' | 'Articles' | 'Contact' | 'Admin';
 
 export interface NavLink {
-  name: SectionType;
+  name: Exclude<SectionType, 'Admin'>;
   label: string;
+}
+
+export type SocialPlatform = 'LinkedIn' | 'GitHub' | 'Medium' | 'YouTube' | 'Facebook' | 'Instagram' | 'Email' | 'Other';
+
+export interface SocialLinkItem {
+  id: string;
+  name: string;
+  platform: SocialPlatform;
+  url: string;
+  handle?: string;
 }
 
 export interface SocialLink {
@@ -14,7 +24,21 @@ export interface SocialLink {
   handle?: string;
 }
 
+export interface ProfileData {
+  name: string;
+  fullName: string;
+  headerSubtitle: string;
+  heroSubtitle: string;
+  bio: string;
+  avatar: string;
+  cvUrl: string;
+  email: string;
+  location: string;
+  coreStack: string[];
+}
+
 export interface Article {
+  id?: string;
   image: string;
   title: string;
   description: string;
@@ -43,6 +67,7 @@ export interface SkillItem {
 }
 
 export interface SkillCategory {
+  id?: string;
   title: string;
   summary: string;
   icon: string;
@@ -57,7 +82,9 @@ export interface ContactInfo {
 }
 
 export interface Education {
-  icon: ReactElement<{ className?: string }>;
+  id?: string;
+  icon?: ReactElement<{ className?: string }>;
+  logoUrl?: string;
   institution: string;
   degree: string;
   period: string;
@@ -65,8 +92,20 @@ export interface Education {
 }
 
 export interface ExperienceItem {
+  id?: string;
   role: string;
   organization: string;
   period: string;
   description: string;
+}
+
+export interface PortfolioData {
+  profile: ProfileData;
+  socials: SocialLinkItem[];
+  gallery: string[];
+  education: Education[];
+  experience: ExperienceItem[];
+  projects: DetailedProject[];
+  skills: SkillCategory[];
+  articles: Article[];
 }

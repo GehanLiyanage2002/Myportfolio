@@ -1,5 +1,6 @@
 import React from 'react';
-import { DETAILED_PROJECTS_DATA, GithubIcon, ExternalLinkIcon } from '../constants';
+import { GithubIcon, ExternalLinkIcon } from '../constants';
+import { usePortfolio } from '../context/PortfolioContext';
 import type { DetailedProject } from '../types';
 
 const ProjectCard: React.FC<{ project: DetailedProject }> = ({ project }) => {
@@ -101,6 +102,8 @@ const ProjectCard: React.FC<{ project: DetailedProject }> = ({ project }) => {
 };
 
 export const Projects: React.FC = () => {
+  const { data } = usePortfolio();
+
   return (
     <section className="space-y-8 animate-[var(--animate-fade-in)]">
       {/* Header */}
@@ -119,8 +122,8 @@ export const Projects: React.FC = () => {
 
       {/* Projects List */}
       <div className="space-y-6">
-        {DETAILED_PROJECTS_DATA.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+        {data.projects.map((project, idx) => (
+          <ProjectCard key={project.id || idx} project={project} />
         ))}
       </div>
     </section>

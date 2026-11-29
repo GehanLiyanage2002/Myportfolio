@@ -6,10 +6,12 @@ import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Articles from './components/Articles';
 import Contact from './components/Contact';
+import AdminPanel from './components/AdminPanel';
 import Toast from './components/Toast';
+import { PortfolioProvider } from './context/PortfolioContext';
 import type { SectionType } from './types';
 
-const VALID_SECTIONS: SectionType[] = ['About', 'Projects', 'Skills', 'Articles', 'Contact'];
+const VALID_SECTIONS: SectionType[] = ['About', 'Projects', 'Skills', 'Articles', 'Contact', 'Admin'];
 
 const getInitialSection = (): SectionType => {
   if (typeof window !== 'undefined' && window.location.hash) {
@@ -98,31 +100,35 @@ const App: React.FC = () => {
         return <Articles />;
       case 'Contact':
         return <Contact onShowToast={showToast} />;
+      case 'Admin':
+        return <AdminPanel onNavigate={handleNavigate} onShowToast={showToast} />;
       default:
         return <Home onNavigate={handleNavigate} onShowToast={showToast} />;
     }
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#f8fafc] dark:bg-[#0b0f17] text-slate-900 dark:text-slate-100 transition-colors duration-200">
-      <Header
-        activeSection={activeSection}
-        setActiveSection={handleNavigate}
-        theme={theme}
-        toggleTheme={toggleTheme}
-      />
+    <PortfolioProvider>
+      <div className="flex flex-col min-h-screen bg-[#f8fafc] dark:bg-[#0b0f17] text-slate-900 dark:text-slate-100 transition-colors duration-200">
+        <Header
+          activeSection={activeSection}
+          setActiveSection={handleNavigate}
+          theme={theme}
+          toggleTheme={toggleTheme}
+        />
 
-      <main className="flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-12">
-        {renderSection()}
-      </main>
+        <main className="flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-12">
+          {renderSection()}
+        </main>
 
-      <Footer setActiveSection={handleNavigate} />
+        <Footer activeSection={activeSection} setActiveSection={handleNavigate} />
 
-      <Toast
-        message={toastMessage}
-        onClose={() => setToastMessage(null)}
-      />
-    </div>
+        <Toast
+          message={toastMessage}
+          onClose={() => setToastMessage(null)}
+        />
+      </div>
+    </PortfolioProvider>
   );
 };
 

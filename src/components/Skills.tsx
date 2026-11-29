@@ -1,8 +1,10 @@
 import React from 'react';
-import { SKILLS_CATEGORIES } from '../constants';
+import { usePortfolio } from '../context/PortfolioContext';
 import { Cloud, Terminal, Code, Database } from 'lucide-react';
 
 export const Skills: React.FC = () => {
+  const { data } = usePortfolio();
+
   const getCategoryIcon = (iconName: string) => {
     switch (iconName) {
       case 'Cloud':
@@ -36,9 +38,9 @@ export const Skills: React.FC = () => {
 
       {/* All Skill Categories Visible at Once in a Calm 2x2 Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {SKILLS_CATEGORIES.map((category) => (
+        {data.skills.map((category, idx) => (
           <div
-            key={category.title}
+            key={category.id || idx}
             className="bg-white dark:bg-slate-900/70 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 p-6 flex flex-col justify-between"
           >
             <div>
@@ -57,8 +59,8 @@ export const Skills: React.FC = () => {
 
               {/* Skills List */}
               <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
-                {category.skills.map((skill) => (
-                  <div key={skill.name} className="py-3 first:pt-0 last:pb-0">
+                {category.skills.map((skill, sIdx) => (
+                  <div key={sIdx} className="py-3 first:pt-0 last:pb-0">
                     <h3 className="text-sm font-medium text-slate-900 dark:text-slate-100">
                       {skill.name}
                     </h3>

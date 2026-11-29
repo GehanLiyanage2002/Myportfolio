@@ -1,5 +1,5 @@
 import React from 'react';
-import { ARTICLES_DATA } from '../constants';
+import { usePortfolio } from '../context/PortfolioContext';
 import type { Article } from '../types';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -66,6 +66,10 @@ const ArticleCard: React.FC<{ article: Article }> = ({ article }) => (
 );
 
 export const Articles: React.FC = () => {
+  const { data } = usePortfolio();
+  const mediumLink =
+    data.socials.find((s) => s.platform === 'Medium')?.url || 'https://medium.com/@gehanliyanage';
+
   return (
     <section className="space-y-8 animate-[var(--animate-fade-in)]">
       {/* Header */}
@@ -83,7 +87,7 @@ export const Articles: React.FC = () => {
         </div>
 
         <a
-          href="https://medium.com/@gehanliyanage"
+          href={mediumLink}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors self-start sm:self-auto flex-shrink-0"
@@ -95,8 +99,8 @@ export const Articles: React.FC = () => {
 
       {/* Articles List */}
       <div className="space-y-5">
-        {ARTICLES_DATA.map((article, index) => (
-          <ArticleCard key={index} article={article} />
+        {data.articles.map((article, index) => (
+          <ArticleCard key={article.id || index} article={article} />
         ))}
       </div>
     </section>
