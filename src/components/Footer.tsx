@@ -10,26 +10,29 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ activeSection, setActiveSection }) => {
-  const { data, isAuthenticated } = usePortfolio();
+  const { data } = usePortfolio();
 
   return (
     <footer className="w-full border-t border-slate-200/80 dark:border-slate-800/80 bg-white/40 dark:bg-slate-950/30 mt-16">
       <div className="w-full max-w-5xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        {/* Copyright + Discreet Hidden Admin Button */}
+        {/* Copyright (with hidden admin trigger) */}
         <div className="flex items-center gap-2">
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            © {new Date().getFullYear()} {data.profile.name}. All rights reserved.
+          <p className="text-xs text-slate-500 dark:text-slate-400 select-none">
+            <button
+              type="button"
+              onClick={() => setActiveSection(activeSection === 'Admin' ? 'About' : 'Admin')}
+              className="cursor-default focus:outline-none"
+              aria-label="Copyright"
+            >
+              © {new Date().getFullYear()}
+            </button>{' '}
+            {data.profile.name}. All rights reserved.
           </p>
           <button
             type="button"
             onClick={() => setActiveSection(activeSection === 'Admin' ? 'About' : 'Admin')}
-            className={`p-1 rounded transition-opacity ${
-              isAuthenticated || activeSection === 'Admin'
-                ? 'opacity-80 text-sky-600 dark:text-sky-400 hover:opacity-100'
-                : 'opacity-20 hover:opacity-100 text-slate-400 dark:text-slate-600 hover:text-slate-700 dark:hover:text-slate-300'
-            }`}
+            className="p-1 rounded opacity-0 focus:opacity-100 transition-opacity"
             aria-label="Admin Panel"
-            title={activeSection === 'Admin' ? 'Hide Admin Panel' : 'Admin Panel'}
           >
             <Lock className="w-3 h-3" />
           </button>
