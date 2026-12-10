@@ -4,6 +4,7 @@ import type {
   SectionType,
   SocialPlatform,
   DetailedProject,
+  ProjectVisualMode,
   Article,
   Education,
   ExperienceItem,
@@ -764,8 +765,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onNavigate, onShowToast 
               onClick={() => {
                 const newProj: DetailedProject = {
                   id: `proj-${Date.now()}`,
-                  image: data.gallery[0] || '',
+                  image: '',
                   imageFit: 'cover',
+                  visualMode: 'architecture',
                   title: 'New Project Title',
                   category: 'DevOps & Cloud',
                   description: 'Describe your project and its technical implementation.',
@@ -954,17 +956,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onNavigate, onShowToast 
                   {/* Image & Fit */}
                   <div className="space-y-1.5">
                     <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-                      Project Image (URL or Upload)
+                      Preview Image (Optional URL or Upload)
                     </label>
                     <div className="flex items-center gap-2">
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="w-10 h-10 rounded object-cover border border-slate-200 dark:border-slate-700 flex-shrink-0 bg-white"
-                      />
+                      {project.image && (
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="w-10 h-10 rounded object-cover border border-slate-200 dark:border-slate-700 flex-shrink-0 bg-white"
+                        />
+                      )}
                       <input
                         type="text"
                         value={project.image}
+                        placeholder="Optional image URL (Blueprint & Console work without one)"
                         onChange={(e) =>
                           updateData((prev) => {
                             const projects = [...prev.projects];
@@ -997,7 +1002,31 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onNavigate, onShowToast 
 
                   <div className="space-y-1.5">
                     <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-                      Image Fit Style
+                      Default Visual Style
+                    </label>
+                    <select
+                      value={project.visualMode || 'architecture'}
+                      onChange={(e) =>
+                        updateData((prev) => {
+                          const projects = [...prev.projects];
+                          projects[idx] = {
+                            ...projects[idx],
+                            visualMode: e.target.value as ProjectVisualMode,
+                          };
+                          return { ...prev, projects };
+                        })
+                      }
+                      className="w-full px-3.5 py-2 rounded-lg text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
+                    >
+                      <option value="architecture">Interactive Architecture Blueprint</option>
+                      <option value="terminal">DevOps Operations Console</option>
+                      <option value="preview">Framed Screenshot / Diagram Preview</option>
+                    </select>
+                  </div>
+
+                  <div className="space-y-1.5 sm:col-span-2">
+                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                      Preview Image Fit (when viewing Preview tab)
                     </label>
                     <select
                       value={project.imageFit || 'cover'}
@@ -1549,11 +1578,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onNavigate, onShowToast 
                   <input
                     type="text"
                     value={edu.period}
-                    placeholder="Period (e.g. 2023 – Present)"
+                    placeholder="Period (e.g. Nov 2023 – Present)"
                     onChange={(e) =>
                       updateData((prev) => {
                         const education = [...prev.education];
-                        education[idx] = { ...education[idx], period: e.target.value };
+                        education[idx] = {
+                          ...education[idx],
+                          period: e.target.value,
+                          startDate: undefined,
+                          endDate: undefined,
+                        };
                         return { ...prev, education };
                       })
                     }
@@ -1688,11 +1722,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onNavigate, onShowToast 
                   <input
                     type="text"
                     value={exp.period}
-                    placeholder="Period"
+                    placeholder="Period (e.g. Nov 2025 – Present · auto-sorted by date)"
                     onChange={(e) =>
                       updateData((prev) => {
                         const experience = [...prev.experience];
-                        experience[idx] = { ...experience[idx], period: e.target.value };
+                        experience[idx] = {
+                          ...experience[idx],
+                          period: e.target.value,
+                          startDate: undefined,
+                          endDate: undefined,
+                        };
                         return { ...prev, experience };
                       })
                     }

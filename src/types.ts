@@ -48,10 +48,28 @@ export interface Article {
   readTime: string;
 }
 
+export type ProjectVisualMode = 'architecture' | 'terminal' | 'preview';
+
+export interface ProjectArchitectureNode {
+  label: string;
+  sublabel?: string;
+  role?: 'source' | 'ci' | 'container' | 'cloud' | 'runtime' | 'database' | 'automation';
+}
+
+export interface ProjectTerminalSnippet {
+  title: string;
+  command: string;
+  output: string[];
+  badge?: string;
+}
+
 export interface DetailedProject {
   id: string;
   image: string;
   imageFit?: 'cover' | 'contain';
+  visualMode?: ProjectVisualMode;
+  architectureNodes?: ProjectArchitectureNode[];
+  terminalSnippet?: ProjectTerminalSnippet;
   title: string;
   category: string;
   description: string;
@@ -64,6 +82,8 @@ export interface DetailedProject {
 export interface SkillItem {
   name: string;
   description: string;
+  projectIds?: string[];
+  matchKeywords?: string[];
 }
 
 export interface SkillCategory {
@@ -88,6 +108,8 @@ export interface Education {
   institution: string;
   degree: string;
   period: string;
+  startDate?: string;
+  endDate?: string;
   details?: string[];
 }
 
@@ -96,6 +118,8 @@ export interface ExperienceItem {
   role: string;
   organization: string;
   period: string;
+  startDate?: string;
+  endDate?: string;
   description: string;
 }
 

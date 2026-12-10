@@ -148,18 +148,20 @@ export const DEFAULT_PROFILE: ProfileData = {
   email: 'gahenliyanage@gmail.com',
   location: 'Sri Lanka (GMT+5:30)',
   coreStack: [
-    'Docker',
+    'Docker (Multi-Stage)',
     'Kubernetes (AKS)',
     'Microsoft Azure',
+    'Azure Container Registry',
+    'Azure Container Apps',
     'GitHub Actions',
     'Jenkins',
-    'Ubuntu Linux',
     'Nginx',
-    'Bash',
+    'Ubuntu Linux',
+    'Bash & Cron',
+    'MySQL',
     'Python (Flask)',
     'React & TypeScript',
-    'MySQL',
-    'Git',
+    'Git & GitHub',
   ],
 };
 
@@ -232,7 +234,7 @@ export const ARTICLES_DATA: Article[] = [
   },
 ];
 
-// Education Data
+// Education Data (ordered chronologically by date)
 export const EDUCATION_DATA: Education[] = [
   {
     id: 'edu-uwu',
@@ -240,18 +242,35 @@ export const EDUCATION_DATA: Education[] = [
     icon: <img src={uwuLogo} alt="Uva Wellassa University logo" className="h-8 w-8 object-contain rounded" />,
     institution: 'Uva Wellassa University of Sri Lanka',
     degree: 'B.Sc. (Hons) in Industrial Information Technology',
-    period: '2023 – Present',
+    period: 'Nov 2023 – Present',
+    startDate: '2023-11',
+    endDate: 'Present',
     details: [
       'Coursework in software engineering, cloud infrastructure, networking, and database systems.',
+    ],
+  },
+  {
+    id: 'edu-aquinas-hw',
+    logoUrl: aquinasLogo,
+    icon: <img src={aquinasLogo} alt="Aquinas College logo" className="h-8 w-8 object-contain rounded" />,
+    institution: 'Aquinas College of Higher Studies',
+    degree: 'Diploma in Computer Hardware & Networking',
+    period: 'May 2023 – Sep 2023',
+    startDate: '2023-05',
+    endDate: '2023-09',
+    details: [
+      'Focused on computer hardware engineering, network fundamentals, and system troubleshooting.',
     ],
   },
   {
     id: 'edu-aquinas',
     logoUrl: aquinasLogo,
     icon: <img src={aquinasLogo} alt="Aquinas College logo" className="h-8 w-8 object-contain rounded" />,
-    institution: 'Aquinas College of Higher Education',
+    institution: 'Aquinas College of Higher Studies',
     degree: 'Diploma in English Language & Literature',
-    period: '2018 – 2023',
+    period: 'Jan 2018 – Sep 2023',
+    startDate: '2018-01',
+    endDate: '2023-09',
     details: [
       'Focused on professional communication, technical writing, and presentation.',
     ],
@@ -263,37 +282,55 @@ export const EDUCATION_DATA: Education[] = [
     institution: 'Nalanda College, Colombo',
     degree: 'G.C.E. Advanced Level — Technology Stream',
     period: '2018 – 2022',
+    startDate: '2018-01',
+    endDate: '2022-12',
     details: [
       'Information & Communication Technology, Engineering Technology, and Science for Technology.',
     ],
   },
 ];
 
-// Leadership & Community Experience
+// Leadership & Community Experience (ordered chronologically by start date, newest first)
 export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
-    id: 'exp-msc',
+    id: 'exp-msc-webmaster',
     role: 'Webmaster',
     organization: 'Microsoft Student Club — Uva Wellassa University',
-    period: '2024 – Present',
+    period: 'Nov 2025 – Present',
+    startDate: '2025-11',
+    endDate: 'Present',
     description:
       'Managing web initiatives, supporting cloud and Azure workshops, and collaborating on technical events for the university developer community.',
   },
   {
-    id: 'exp-msa',
-    role: 'Student Ambassador',
-    organization: 'Microsoft Learn Student Ambassador (MSA)',
-    period: '2024 – Present',
+    id: 'exp-msc-media',
+    role: 'Media Coordinator',
+    organization: 'Microsoft Student Club — Uva Wellassa University',
+    period: 'Dec 2024 – Oct 2025',
+    startDate: '2024-12',
+    endDate: '2025-10',
     description:
-      'Sharing cloud computing knowledge with peers, facilitating hands-on technical sessions, and participating in student developer programs.',
+      'Managed the club’s digital presence and social media platforms, producing engaging content to showcase activities, boost student engagement, and promote tech initiatives.',
   },
   {
     id: 'exp-writer',
     role: 'Technical Writer',
     organization: 'Medium (@gehanliyanage)',
-    period: '2024 – Present',
+    period: 'Jul 2024 – Present',
+    startDate: '2024-07',
+    endDate: 'Present',
     description:
-      'Writing accessible guides on Kubernetes concepts, Linux database administration, and cloud platforms.',
+      'Writing accessible technical guides on Kubernetes architecture, Ubuntu Linux database administration, and Microsoft Azure cloud platforms.',
+  },
+  {
+    id: 'exp-msa',
+    role: 'Student Ambassador — Technical Training',
+    organization: 'Microsoft Learn Student Ambassadors (MSA)',
+    period: 'May 2024 – Sep 2024',
+    startDate: '2024-05',
+    endDate: '2024-09',
+    description:
+      'Completed technical training through the Microsoft Learn Cloud Skills Challenge covering Generative AI, Azure AI Services (Azure OpenAI), and startup launch fundamentals.',
   },
 ];
 
@@ -303,6 +340,25 @@ export const DETAILED_PROJECTS_DATA: DetailedProject[] = [
     id: 'taskflow-devops',
     image: pj1,
     imageFit: 'cover',
+    visualMode: 'architecture',
+    architectureNodes: [
+      { label: 'GitHub Actions', sublabel: 'CI/CD Pipeline', role: 'ci' },
+      { label: 'Docker Multi-Stage', sublabel: 'Frontend & API Images', role: 'container' },
+      { label: 'Azure AKS', sublabel: 'Kubernetes Cluster', role: 'cloud' },
+      { label: 'Nginx Proxy', sublabel: 'Reverse Proxy & Routing', role: 'runtime' },
+      { label: 'React + Flask', sublabel: 'SPA & REST Backend', role: 'source' },
+    ],
+    terminalSnippet: {
+      title: 'aks-deploy.sh',
+      badge: 'AKS · Healthy',
+      command: 'kubectl rollout status deployment/taskflow-web -n production',
+      output: [
+        '✔ Multi-stage Docker images built (frontend: 28MB, flask-api: 64MB)',
+        '✔ GitHub Actions published tags to container registry',
+        '✔ Nginx ingress routing / -> react-svc:80, /api -> flask-svc:5000',
+        'deployment "taskflow-web" successfully rolled out (3/3 pods ready)',
+      ],
+    },
     title: 'TaskFlow — Todo Application with Full DevOps Pipeline',
     category: 'DevOps & Full-Stack',
     description:
@@ -319,6 +375,25 @@ export const DETAILED_PROJECTS_DATA: DetailedProject[] = [
     id: 'azure-cicd-pipeline',
     image: project1,
     imageFit: 'contain',
+    visualMode: 'architecture',
+    architectureNodes: [
+      { label: 'GitHub Repo', sublabel: 'Webhook Trigger', role: 'source' },
+      { label: 'Jenkins CI', sublabel: 'Build & Test Stages', role: 'ci' },
+      { label: 'Azure ACR', sublabel: 'Versioned Images', role: 'container' },
+      { label: 'Container Apps', sublabel: 'Serverless Runtime', role: 'cloud' },
+      { label: 'App Service', sublabel: 'Managed Web Host', role: 'runtime' },
+    ],
+    terminalSnippet: {
+      title: 'Jenkinsfile · Azure Pipeline',
+      badge: 'CI/CD · Passing',
+      command: 'az acr build --registry gehanacr --image webapp:v2.4 .',
+      output: [
+        '[Stage: Checkout] Triggered by GitHub push to main',
+        '[Stage: Build]    Container image tagged gehanacr.azurecr.io/webapp:v2.4',
+        '[Stage: Push]     Digest pushed to Azure Container Registry',
+        '[Stage: Deploy]   Updated Azure Container Apps & App Service targets',
+      ],
+    },
     title: 'Cloud CI/CD & Container Delivery Workflow on Azure',
     category: 'Cloud & CI/CD',
     description:
@@ -328,13 +403,32 @@ export const DETAILED_PROJECTS_DATA: DetailedProject[] = [
       'Versioned container image storage and distribution via Azure Container Registry.',
       'Streamlined deployment targets across Azure Container Apps and Azure App Service.',
     ],
-    tags: ['Azure', 'Jenkins', 'Azure Container Registry', 'Azure Container Apps', 'GitHub'],
+    tags: ['Azure', 'Jenkins', 'Azure Container Registry', 'Azure Container Apps', 'Azure App Service', 'GitHub'],
     githubUrl: 'https://github.com/GehanLiyanage2002/TodoApp',
   },
   {
     id: 'ubuntu-sql-backup',
     image: at3,
     imageFit: 'cover',
+    visualMode: 'terminal',
+    architectureNodes: [
+      { label: 'Cron Scheduler', sublabel: 'Daily 02:00 UTC', role: 'automation' },
+      { label: 'Bash Script', sublabel: 'mysqldump Runner', role: 'ci' },
+      { label: 'MySQL Server', sublabel: 'Ubuntu Host DB', role: 'database' },
+      { label: 'Gzip Archive', sublabel: 'Timestamped .sql.gz', role: 'container' },
+      { label: 'Restore Check', sublabel: 'Integrity Verified', role: 'runtime' },
+    ],
+    terminalSnippet: {
+      title: 'ubuntu@db-node:/opt/backups',
+      badge: 'Cron · 0 2 * * *',
+      command: './backup-mysql.sh --db app_prod --compress gzip --verify',
+      output: [
+        '[02:00:01] Dumping schema & tables via mysqldump --single-transaction',
+        '[02:00:04] Compressed archive: /var/backups/app_prod_2026-12-10.sql.gz',
+        '[02:00:05] Checksum verified (SHA256) & retention policy applied (14d)',
+        '[02:00:06] Recovery dry-run passed — 0 errors',
+      ],
+    },
     title: 'Ubuntu SQL Database Backup & Recovery Workflow',
     category: 'Linux & Automation',
     description:
@@ -349,54 +443,139 @@ export const DETAILED_PROJECTS_DATA: DetailedProject[] = [
   },
 ];
 
-// Categorized Skills Data
+// Categorized Skills Data (aligned with hands-on projects)
 export const SKILLS_CATEGORIES: SkillCategory[] = [
   {
     id: 'cat-cloud',
-    title: 'Cloud & Infrastructure',
-    summary: 'Deploying and managing cloud resources and Linux server environments.',
+    title: 'Cloud & Azure Infrastructure',
+    summary: 'Deploying containerized workloads, registries, and managed services on Azure and Linux.',
     icon: 'Cloud',
     skills: [
-      { name: 'Microsoft Azure', description: 'AKS, Container Registry, App Services, Virtual Machines, Resource Groups' },
-      { name: 'Linux (Ubuntu Server)', description: 'System administration, SSH, permissions, process and service management' },
-      { name: 'Cloud Networking', description: 'Load balancing, reverse proxying, DNS, and virtual network fundamentals' },
-      { name: 'AWS Fundamentals', description: 'Core compute and storage concepts (EC2, S3, IAM)' },
+      {
+        name: 'Microsoft Azure (AKS & App Service)',
+        description: 'Deploying workloads on Azure Kubernetes Service (AKS), Azure App Service, Virtual Machines, and Resource Groups',
+        projectIds: ['taskflow-devops', 'azure-cicd-pipeline'],
+        matchKeywords: ['azure', 'aks', 'app service'],
+      },
+      {
+        name: 'Azure Container Registry (ACR) & Container Apps',
+        description: 'Versioned container image storage, registry distribution, and serverless container hosting',
+        projectIds: ['azure-cicd-pipeline'],
+        matchKeywords: ['azure container registry', 'azure container apps', 'acr'],
+      },
+      {
+        name: 'Ubuntu Linux Server Administration',
+        description: 'Server operations, SSH workflows, permissions, process management, and scheduled database maintenance',
+        projectIds: ['ubuntu-sql-backup'],
+        matchKeywords: ['ubuntu', 'linux'],
+      },
+      {
+        name: 'Cloud Networking & Load Balancing',
+        description: 'Reverse proxy traffic routing, upstream load balancing, DNS, and virtual networking fundamentals',
+        projectIds: ['taskflow-devops'],
+        matchKeywords: ['nginx', 'kubernetes', 'networking'],
+      },
     ],
   },
   {
     id: 'cat-devops',
-    title: 'DevOps & Containers',
-    summary: 'Containerizing applications and automating build, test, and deployment pipelines.',
+    title: 'DevOps, Containers & CI/CD',
+    summary: 'Containerizing full-stack apps and automating build, publish, and deployment pipelines.',
     icon: 'Terminal',
     skills: [
-      { name: 'Docker & Docker Compose', description: 'Multi-stage builds, container networking, volume management' },
-      { name: 'Kubernetes (K8s)', description: 'Pods, Deployments, Services, ConfigMaps, and Control Plane architecture' },
-      { name: 'CI/CD (GitHub Actions & Jenkins)', description: 'Automated build pipelines, image publishing, and deployment workflows' },
-      { name: 'Nginx & Bash Scripting', description: 'Reverse proxy configuration, cron jobs, and server automation scripts' },
-    ],
-  },
-  {
-    id: 'cat-dev',
-    title: 'Software & Web Development',
-    summary: 'Building clean web interfaces and lightweight backend services.',
-    icon: 'Code',
-    skills: [
-      { name: 'Python & Flask', description: 'REST APIs, backend routing, and automation scripting' },
-      { name: 'React & TypeScript', description: 'Component-driven frontend interfaces with type-safe state management' },
-      { name: 'JavaScript (ES6+)', description: 'Asynchronous web programming and DOM interactivity' },
-      { name: 'Tailwind CSS, HTML5 & CSS3', description: 'Responsive layouts, clean typography, and accessible styling' },
+      {
+        name: 'Docker & Multi-Stage Builds',
+        description: 'Multi-stage Dockerfiles for lean React & Flask images, Docker Compose, and container networking',
+        projectIds: ['taskflow-devops', 'azure-cicd-pipeline'],
+        matchKeywords: ['docker', 'container'],
+      },
+      {
+        name: 'Kubernetes (K8s / AKS)',
+        description: 'Pods, Deployments, Services, ConfigMaps, ingress routing, and Control Plane architecture',
+        projectIds: ['taskflow-devops'],
+        matchKeywords: ['kubernetes', 'aks', 'k8s'],
+      },
+      {
+        name: 'GitHub Actions CI/CD',
+        description: 'Automated build workflows, container image publishing, and continuous delivery pipelines',
+        projectIds: ['taskflow-devops'],
+        matchKeywords: ['github actions', 'ci/cd'],
+      },
+      {
+        name: 'Jenkins Pipeline Automation',
+        description: 'Commit-triggered build stages, artifact publishing to ACR, and automated cloud deployments',
+        projectIds: ['azure-cicd-pipeline'],
+        matchKeywords: ['jenkins'],
+      },
+      {
+        name: 'Nginx Reverse Proxy',
+        description: 'Reverse proxy configuration, API/frontend path routing, and production traffic handling',
+        projectIds: ['taskflow-devops'],
+        matchKeywords: ['nginx'],
+      },
     ],
   },
   {
     id: 'cat-db',
-    title: 'Databases & Developer Tooling',
-    summary: 'Managing relational data, version control, and daily engineering workflows.',
+    title: 'Databases, Automation & Tooling',
+    summary: 'Automating server operations, reliable database recovery, and daily engineering workflows.',
     icon: 'Database',
     skills: [
-      { name: 'MySQL', description: 'Schema design, SQL queries, and backup/restore administration' },
-      { name: 'Git & GitHub', description: 'Branching workflows, pull requests, and repository collaboration' },
-      { name: 'Postman', description: 'REST API endpoint testing and request inspection' },
-      { name: 'VS Code & CLI Tools', description: 'Remote SSH, Docker extensions, and terminal-based workflows' },
+      {
+        name: 'MySQL & Database Administration',
+        description: 'Schema design, SQL queries, automated mysqldump backups, and verified database restoration',
+        projectIds: ['ubuntu-sql-backup'],
+        matchKeywords: ['mysql', 'database', 'sql'],
+      },
+      {
+        name: 'Bash Scripting & Cron Scheduling',
+        description: 'Shell automation scripts, tar/gzip archive compression, and scheduled cron jobs on Ubuntu',
+        projectIds: ['ubuntu-sql-backup'],
+        matchKeywords: ['bash', 'cron'],
+      },
+      {
+        name: 'Git & GitHub Workflows',
+        description: 'Branching strategies, webhook-triggered CI pipelines, pull requests, and source control',
+        projectIds: ['taskflow-devops', 'azure-cicd-pipeline'],
+        matchKeywords: ['git', 'github'],
+      },
+      {
+        name: 'Postman, VS Code & Linux CLI',
+        description: 'REST API endpoint inspection, Remote SSH development, and terminal-first operations',
+        projectIds: ['taskflow-devops', 'ubuntu-sql-backup'],
+        matchKeywords: ['flask', 'ubuntu'],
+      },
+    ],
+  },
+  {
+    id: 'cat-dev',
+    title: 'Software & Full-Stack Development',
+    summary: 'Building responsive web applications and containerized backend REST services.',
+    icon: 'Code',
+    skills: [
+      {
+        name: 'React & TypeScript',
+        description: 'Component-driven frontend applications, state management, and type-safe UI engineering',
+        projectIds: ['taskflow-devops'],
+        matchKeywords: ['react', 'typescript'],
+      },
+      {
+        name: 'Python & Flask REST APIs',
+        description: 'Containerized REST backend services, API routing, and DevOps utility scripting',
+        projectIds: ['taskflow-devops'],
+        matchKeywords: ['flask', 'python'],
+      },
+      {
+        name: 'Vite & Tailwind CSS',
+        description: 'Fast modern frontend bundling, responsive utility-first design systems, and dark/light theming',
+        matchKeywords: ['vite', 'tailwind', 'react'],
+      },
+      {
+        name: 'JavaScript (ES6+), HTML5 & CSS3',
+        description: 'Modern asynchronous web development, semantic markup, and accessible UI styling',
+        projectIds: ['taskflow-devops'],
+        matchKeywords: ['javascript', 'react'],
+      },
     ],
   },
 ];

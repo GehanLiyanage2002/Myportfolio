@@ -82,3 +82,13 @@ body {
   will-change: transform;
   transform: translate3d(0, 0, 0);
 }
+
+/* Subtle engineering dot-grid canvas for project architecture visuals */
+.project-blueprint-grid {
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.dark .project-blueprint-grid {
+  background-image: radial-gradient(#334155 1px, transparent 1px);
+}

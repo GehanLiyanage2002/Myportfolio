@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import type { PortfolioData } from '../types';
 import { DEFAULT_PORTFOLIO_DATA } from '../constants';
 
-const STORAGE_KEY = 'gehan_portfolio_data_v1';
+const STORAGE_KEY = 'gehan_portfolio_data_v2';
 const AUTH_SESSION_KEY = 'gehan_portfolio_admin_session';
 const CREDENTIALS_KEY = 'gehan_portfolio_admin_creds';
 
