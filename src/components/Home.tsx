@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { DownloadIcon, getSocialIcon } from '../constants';
 import { usePortfolio } from '../context/PortfolioContext';
 import type { Article, Education, ExperienceItem, SectionType } from '../types';
+import { parsePeriodRange, sortEducationByDate, sortRolesByDate } from '../utils/dateSort';
 import { ArrowUpRight, Copy, Check, ArrowRight, GraduationCap } from 'lucide-react';
 
 interface HomeProps {
@@ -64,29 +65,61 @@ const EducationRow: React.FC<{ item: Education }> = ({ item }) => (
   </div>
 );
 
-const ExperienceRow: React.FC<{ item: ExperienceItem }> = ({ item }) => (
-  <div className="py-4 first:pt-0 last:pb-0">
-    <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-      <h4 className="font-semibold text-slate-900 dark:text-slate-100 text-sm">
-        {item.role}
-      </h4>
-      <span className="text-xs font-mono text-slate-500 dark:text-slate-400 flex-shrink-0">
-        {item.period}
-      </span>
+const ExperienceRow: React.FC<{ item: ExperienceItem; isLast: boolean }> = ({ item, isLast }) => {
+  const { isCurrent } = parsePeriodRange(item.period, item.startDate, item.endDate);
+
+  return (
+    <div className={`relative pl-6 ${isLast ? 'pb-0' : 'pb-6'}`}>
+      {/* Timeline Vertical Rail */}
+      {!isLast && (
+        <span
+          aria-hidden="true"
+          className="absolute left-[5px] top-3 bottom-0 w-px bg-slate-200 dark:bg-slate-800"
+        />
+      )}
+
+      {/* Timeline Node */}
+      <span
+        aria-hidden="true"
+        className={`absolute left-0 top-1.5 w-[11px] h-[11px] rounded-full border-2 ${
+          isCurrent
+            ? 'bg-sky-500 border-sky-200 dark:border-sky-900'
+            : 'bg-slate-300 dark:bg-slate-600 border-white dark:border-slate-900'
+        }`}
+      />
+
+      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+        <div className="flex items-center flex-wrap gap-2">
+          <h4 className="font-semibold text-slate-900 dark:text-slate-100 text-sm">
+            {item.role}
+          </h4>
+          {isCurrent && (
+            <span className="text-[10px] font-mono uppercase tracking-wide px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-800/60">
+              Current
+            </span>
+          )}
+        </div>
+        <span className="text-xs font-mono text-slate-500 dark:text-slate-400 flex-shrink-0">
+          {item.period}
+        </span>
+      </div>
+      <p className="text-xs font-medium text-sky-700 dark:text-sky-400 mt-0.5">
+        {item.organization}
+      </p>
+      <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-1.5 leading-relaxed">
+        {item.description}
+      </p>
     </div>
-    <p className="text-xs font-medium text-sky-700 dark:text-sky-400 mt-0.5">
-      {item.organization}
-    </p>
-    <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-1.5 leading-relaxed">
-      {item.description}
-    </p>
-  </div>
-);
+  );
+};
 
 export const Home: React.FC<HomeProps> = ({ onNavigate, onShowToast }) => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const { data } = usePortfolio();
   const { profile, socials, gallery, education, experience, articles } = data;
+
+  const sortedEducation = useMemo(() => sortEducationByDate(education), [education]);
+  const sortedExperience = useMemo(() => sortRolesByDate(experience), [experience]);
 
   const copyEmail = () => {
     navigator.clipboard.writeText(profile.email);
@@ -257,11 +290,16 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onShowToast }) => {
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Education */}
         <div className="space-y-3">
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-            Education
-          </h2>
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+              Education
+            </h2>
+            <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500">
+              By date
+            </span>
+          </div>
           <div className="bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 divide-y divide-slate-100 dark:divide-slate-800">
-            {education.map((edu, index) => (
+            {sortedEducation.map((edu, index) => (
               <EducationRow key={edu.id || index} item={edu} />
             ))}
           </div>
@@ -269,12 +307,21 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onShowToast }) => {
 
         {/* Community & Leadership */}
         <div className="space-y-3">
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-            Leadership &amp; Community
-          </h2>
-          <div className="bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 divide-y divide-slate-100 dark:divide-slate-800">
-            {experience.map((exp, index) => (
-              <ExperienceRow key={exp.id || index} item={exp} />
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+              Leadership &amp; Community
+            </h2>
+            <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500">
+              Newest first
+            </span>
+          </div>
+          <div className="bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6">
+            {sortedExperience.map((exp, index) => (
+              <ExperienceRow
+                key={exp.id || index}
+                item={exp}
+                isLast={index === sortedExperience.length - 1}
+              />
             ))}
           </div>
         </div>

@@ -2,30 +2,14 @@ import React from 'react';
 import { GithubIcon, ExternalLinkIcon } from '../constants';
 import { usePortfolio } from '../context/PortfolioContext';
 import type { DetailedProject } from '../types';
+import ProjectVisual from './ProjectVisual';
 
 const ProjectCard: React.FC<{ project: DetailedProject }> = ({ project }) => {
-  const isDiagram = project.imageFit === 'contain';
-
   return (
     <article className="bg-white dark:bg-slate-900/70 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 overflow-hidden transition-colors hover:border-slate-300 dark:hover:border-slate-700">
       <div className="flex flex-col md:flex-row">
-        {/* Project Visual */}
-        <div
-          className={`md:w-2/5 flex-shrink-0 border-b md:border-b-0 md:border-r border-slate-200/70 dark:border-slate-800/70 flex items-center justify-center overflow-hidden ${
-            isDiagram ? 'bg-white p-6' : 'bg-slate-100 dark:bg-slate-800/50'
-          }`}
-        >
-          <img
-            src={project.image}
-            alt={project.title}
-            className={`w-full ${
-              isDiagram
-                ? 'h-52 sm:h-60 object-contain'
-                : 'h-56 md:h-full object-cover object-top'
-            }`}
-            loading="lazy"
-          />
-        </div>
+        {/* Interactive Engineering Visual (Blueprint / Console / Framed Preview) */}
+        <ProjectVisual project={project} />
 
         {/* Project Details */}
         <div className="p-6 sm:p-7 flex flex-col justify-between flex-1 space-y-5">
